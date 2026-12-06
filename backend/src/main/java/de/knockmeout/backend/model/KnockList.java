@@ -22,4 +22,8 @@ public class KnockList {
     public void addToList(String entry){
         entryList.add(entry);
     }
+
+    public void removeFromList(int index) {
+        entryList.remove(index);
+    }
 }

@@ -21,14 +21,14 @@ public class KnockListService {
     }
 
     public void addKnockListEntity(String listName, String entity){
-        var knocklist = getByName(listName);
 
-        if (knocklist.isPresent()){
-            knocklist.get().addToList(entity);
-        } else {
-            //TODO: If no List is present, give option to create new list.
-            throw new RuntimeException("List not found");
-        }
+        var knocklist = getByNameOrThrowException(listName);
+        knocklist.addToList(entity);
+    }
+
+    public void removeKnockListEntity(String listName, int index) {
+        var knockList = getByNameOrThrowException(listName);
+        knockList.removeFromList(index);
     }
 
     public List<KnockList> getAllLists(){
@@ -42,5 +42,15 @@ public class KnockListService {
             }
         }
         return Optional.empty();
+    }
+
+    private KnockList getByNameOrThrowException (String listName){
+        var knocklist = getByName(listName);
+
+        if (knocklist.isPresent()){
+            return knocklist.get();
+        } else {
+            throw new RuntimeException("List not found");
+        }
     }
 }
