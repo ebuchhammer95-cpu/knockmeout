@@ -31,6 +31,10 @@ public class KnockListService {
         }
     }
 
+    public List<KnockList> getAllLists(){
+        return List.copyOf(knockListList);
+    }
+
     public Optional<KnockList> getByName(String listName){
         for (KnockList knockList: knockListList){
             if (knockList.getListName().equals(listName)){

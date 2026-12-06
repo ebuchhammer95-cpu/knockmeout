@@ -5,11 +5,10 @@ import de.knockmeout.backend.api.dto.CreateKnockListRequest;
 import de.knockmeout.backend.model.KnockList;
 import de.knockmeout.backend.service.KnockListService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.Instant;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/knocklist")
@@ -28,6 +27,13 @@ public class KnockListController {
         knockListService.addKnockListEntity(request.getListName(), request.getEntity());
         return ResponseEntity.ok().build();
     }
+
+    @GetMapping
+    public ResponseEntity<List<KnockList>> getAllKnockLists() {
+
+        return ResponseEntity.ok(knockListService.getAllLists());
+    }
+
     @GetMapping("/{listName}")
     public ResponseEntity<KnockList> getKnockList(@PathVariable String listName)
     {
